@@ -2,7 +2,7 @@
 name: walkthrough
 description: Guide a learner step by step through a MiniLang proof in this repository (preservation, progress, substitution, weakening, an example, ...), showing the real Rocq proof state after each tactic and explaining what the tactic did and why. Use when the user asks to be walked or guided through a proof, to have a proof, tactic or proof state explained, or to learn Rocq with this repository.
 argument-hint: "[lemma or file, e.g. preservation]"
-allowed-tools: Bash(tools/proof-states.sh:*), Bash(./tools/proof-states.sh:*), Read, Grep, Glob
+allowed-tools: Bash(tools/proof-states.sh:*), Bash(./tools/proof-states.sh:*), Bash(code -g:*), Bash(command -v code), Read, Grep, Glob
 ---
 
 # Walk a learner through a MiniLang proof
@@ -61,9 +61,35 @@ error, then Rocq's error. Without `LEMMA` it covers every proof in the file.
    `theories/Syntax.v`, `Typing.v`, `Evaluation.v`) and explain the statement
    in words: what it claims, what each hypothesis is, and the proof's plan
    (for example, "induction on the typing derivation, one case per rule").
-3. Suggest they step along in VS Code if they have it open: the line numbers
-   in the headers are the ones to step to (see
-   `docs/stepping-through-proofs.md` for the buttons and keys).
+3. Set up the editor so they can see each state themselves (section 3 of
+   this skill says how to use it at each step). Find out whether you can
+   move their editor: `command -v code` succeeds when you run in VS Code's
+   terminal (in the devcontainer, `code` is VS Code's remote CLI, and
+   `code -g FILE:LINE:COLUMN` opens FILE in their window with the cursor
+   there). Then open the file for them (`code -g FILE:LINE` at the
+   statement), or, without `code`, tell them which file to open. Explain,
+   briefly, as one short orientation:
+   * **The goals panel.** VsRocq shows the proof state in a panel beside the
+     editor, which opens when they start checking the file: hypotheses
+     above the line, the goal below it, the other goals listed after it, and
+     messages (errors, output of `Check`) at the bottom. If it doesn't
+     appear, run **Rocq: Display Proof View** from the Command Palette
+     (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>).
+   * **The buttons** at the top right of the editor, while a `.v` file is
+     open: ↓ **Step Forward** (check the next command), ↑ **Step Backward**,
+     → **Interpret to point** (check up to the cursor). Keys:
+     <kbd>Alt</kbd>+<kbd>↓</kbd>/<kbd>↑</kbd>/<kbd>→</kbd> on Windows and
+     Linux, <kbd>Ctrl</kbd>+<kbd>Option</kbd>+<kbd>↓</kbd>/<kbd>↑</kbd>/<kbd>→</kbd>
+     on a Mac (the keys follow the computer VS Code's window runs on, not the
+     container; ask if you don't know which). Checked commands are
+     highlighted.
+   * VsRocq starts in **Manual** mode: the panel changes only when they press
+     a button. If they'd rather it followed the cursor (and your jumps)
+     without pressing anything, they can set **Vsrocq › Proof: Mode** to
+     Continuous in Settings.
+
+   `docs/stepping-through-proofs.md` has the details and pictures; point to
+   it rather than repeating it.
 
 ## 3. Each step
 
@@ -72,6 +98,19 @@ For each step, usually one tactic line (group trivial ones, such as the
 
 * show the line and the state **before** and **after** (the previous
   header's state is the "before"), or just what changed if the state is long;
+* tell them how to see that state in the editor. If you can, move their
+  cursor to just after the step's last period, with
+  `code -g FILE:LINE:COLUMN`, where COLUMN is the line's length plus one, so
+  **Interpret to point** checks exactly through this step (it checks up to
+  the last command before the cursor). Then say what to press: "press → at
+  the top right (or <kbd>Alt</kbd>+<kbd>→</kbd>)". If they're following
+  along one step at a time, ↓ **Step Forward** does the same; if one line
+  holds several commands (a bullet and a tactic), it takes several presses,
+  so prefer → there. Without `code`, give the line number and say "click
+  just after the period at the end of line N" (<kbd>Ctrl</kbd>+<kbd>G</kbd>
+  goes to a line). Point at what to look at in the panel: the new
+  hypothesis, the changed goal, the goal count. Don't move their cursor
+  while they may be typing or after they've asked you not to;
 * say what the tactic does in general, in a sentence, then what it did here:
   which hypotheses it added, removed or rewrote, how many goals it made or
   closed, and where new names came from;

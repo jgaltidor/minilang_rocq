@@ -12,7 +12,9 @@ There are two ways to do that:
 Either way, [try it on a broken proof](#try-it-on-a-broken-proof) at the end.
 
 To have Claude Code explain each step as you go, type `/walkthrough` in
-`claude` (step 4 of the [Quick start](../README.md#quick-start)).
+`claude` (step 4 of the [Quick start](../README.md#quick-start)). Run in
+VS Code's terminal, Claude moves your cursor to each step it explains, so
+you only have to press **Interpret to point**.
 `tools/proof-states.sh theories/Preservation.v preservation` prints the same
 states as the goals panel, for a whole proof at once, in a terminal.
 

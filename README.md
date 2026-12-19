@@ -182,8 +182,11 @@ Claude Code and Rocq:
    already know, or name a proof: `/walkthrough preservation`,
    `/walkthrough D2`. You can also just ask, say, "walk me through the proof
    of progress".
-3. Say "next" to go on, or ask about anything along the way. Step along in
-   the editor (step 3) to see the same states in the goals panel.
+3. Say "next" to go on, or ask about anything along the way. At each step,
+   Claude moves your editor's cursor to the end of the step (when it runs in
+   VS Code's terminal) and tells you which button to press, usually →
+   (**Interpret to point**) at the top right of the editor, so the goals
+   panel shows the state it's explaining.
 
 Outside the devcontainer, you need Claude Code and the `minilang-rocq` image
 from step 1 (or Rocq itself); run `claude` in the repository's folder.
