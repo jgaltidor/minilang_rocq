@@ -20,6 +20,23 @@ Rocq by comparing each file with its Twelf counterpart in
 New to type theory? Read sections 1–6 of [the paper][paper_pdf] first.
 To check the proofs right away, jump to [Quick start](#quick-start).
 
+> [!TIP]
+> **Learn with Claude: `/walkthrough`.** If you use [Claude
+> Code](https://claude.com/claude-code), Claude can take you through any proof
+> here one step at a time: what each tactic does, the proof state before and
+> after it, and why the step is there. In the devcontainer, it also moves your
+> editor to each step, so you can see the same state in VS Code's goals panel.
+> To start:
+>
+> 1. Clone this repository, open it in VS Code, and choose **Reopen in
+>    Container** (you need Docker and the
+>    [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+>    extension).
+> 2. In VS Code's terminal, run `claude`.
+> 3. Type `/walkthrough preservation`, or just `/walkthrough` to choose.
+>
+> Details are in [step 4 of the Quick start](#walkthrough).
+
 Contents
 --------
 
@@ -167,7 +184,7 @@ it can't find a library, run the build task. If it reports that a compiled
 library "makes inconsistent assumptions", the `.vo` files were built by a
 different Rocq build: run `make clean`, then the build task.
 
-**4. Let Claude walk you through a proof (optional).** The repository
+<a id="walkthrough"></a>**4. Let Claude walk you through a proof (optional).** The repository
 includes a [Claude Code](https://claude.com/claude-code) skill,
 [`/walkthrough`](.claude/skills/walkthrough/SKILL.md), in which Claude guides
 you through a proof one step at a time: the tactic, the proof state before
