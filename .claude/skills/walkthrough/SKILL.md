@@ -82,12 +82,13 @@ error, then Rocq's error. Without `LEMMA` it covers every proof in the file.
    there). Then open the file for them (`code -g FILE:LINE` at the
    statement), or, without `code`, tell them which file to open. Explain,
    briefly, as one short orientation:
-   * **The goals panel.** VsRocq shows the proof state in a panel beside the
-     editor, which opens when they start checking the file: hypotheses
-     above the line, the goal below it, the other goals listed after it, and
-     messages (errors, output of `Check`) at the bottom. If it doesn't
-     appear, run **Rocq: Display Proof View** from the Command Palette
-     (Ctrl/Cmd+Shift+P).
+   * **The goals panel.** VsRocq shows the proof state in a tab named
+     **Rocq Goals** beside the editor: hypotheses above the line, the goal
+     below it, the other goals listed after it, and messages (errors, output
+     of `Check`) at the bottom. It opens at their first step (the first
+     time they press →), not before, and you can't open it for them; **Rocq:
+     Display Proof View** in the Command Palette does nothing before the
+     first step either.
    * **The buttons** at the top right of the editor, while a `.v` file is
      open: ↓ **Step Forward** (check the next command), ↑ **Step Backward**,
      → **Interpret to point** (check up to the cursor). Keys:

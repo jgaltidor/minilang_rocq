@@ -71,12 +71,12 @@ extension, and its image includes VsRocq's language server
    step 3 of the [Quick start](../README.md#quick-start)). The first time,
    wait for `make` to finish in the terminal.
 2. Open a file, say [`theories/Preservation.v`](../theories/Preservation.v).
-   VsRocq starts checking the file and opens a **goals panel** beside the
-   editor.
-3. Step through the file with the buttons, keys or commands below. The
-   commands checked so far are highlighted in the editor. The goals panel
-   shows the hypotheses and the goal(s) after the last command checked, and
-   any messages, such as the output of `Check` or an error.
+3. Step through the file with the buttons, keys or commands below. The first
+   step opens the **goals panel**, a tab named **Rocq Goals** beside the
+   editor; until then there is none. The commands checked so far are
+   highlighted in the editor. The goals panel shows the hypotheses and the
+   goal(s) after the last command checked, and any messages, such as the
+   output of `Check` or an error.
 
 ### Buttons, keys and commands
 
@@ -131,9 +131,10 @@ is Manual, `1` is Continuous). VsRocq's README has
 * **"Compiled library ... makes inconsistent assumptions"**: the `.vo` files
   were compiled by a different Rocq build, perhaps a Rocq outside the
   container. Run `make clean`, then the build task.
-* **No goals panel**: run **Rocq: Display Proof View** from the Command
-  Palette. If VsRocq says it can't start, run **Rocq: Troubleshooting: Show
-  Log Output**.
+* **No goals panel**: it opens at the first step, so click in the `.v` file
+  and press → (or ↓) first. (**Rocq: Display Proof View** in the Command
+  Palette does nothing before the first step.) If VsRocq says it
+  can't start, run **Rocq: Troubleshooting: Show Log Output**.
 
 ## Outside the devcontainer
 
