@@ -18,6 +18,44 @@ you only have to press **Interpret to point**.
 `tools/proof-states.sh theories/Preservation.v preservation` prints the same
 states as the goals panel, for a whole proof at once, in a terminal.
 
+## How a tactic proof works
+
+A tactic proof works **backward**, from what you want to prove toward what
+you can assume; this is also called goal-directed reasoning. The proof state
+has two parts:
+
+* the **goal**, below the `====` line: what is left to prove;
+* the **hypotheses**, above it: what you may assume, because the statement
+  assumes it (for `preservation`, that `e` has type `T` and that `e` steps
+  to `e'`) or because an earlier step established it.
+
+Each tactic either proves the goal outright or replaces it with goals that
+are easier to prove, and the proof is complete when no goals are left.
+`apply` shows this most clearly. Here is the proof of `D2` in
+[`examples/TestTyping.v`](../examples/TestTyping.v), with the goal before
+each tactic in a comment:
+
+```
+Example D2 : has_type [] (add (enat 1) (enat 0)) num.
+Proof.
+  apply of_add.    (* has_type [] (add (enat 1) (enat 0)) num *)
+  - apply of_nat.  (* has_type [] (enat 1) num *)
+  - apply of_nat.  (* has_type [] (enat 0) num *)
+Qed.
+```
+
+`apply of_add` matches the conclusion of the typing rule `of_add` (T.4)
+against the goal and replaces the goal with the rule's premises: that each
+operand has type `num`. Each `apply of_nat` (T.1) proves one of them; that
+rule has no premises, so no goals are left. Together, the `apply`s build the
+same derivation tree as on paper, but from the bottom up: from the conclusion
+toward the axioms at the leaves.
+
+Other tactics fit the same picture: `intros` turns an assumption in the goal
+(`A -> B`) into a hypothesis and leaves `B` to prove; `induction` and
+`inversion` split the goal into one goal per case, each with the hypotheses
+of its case.
+
 ## In VS Code, in the devcontainer
 
 The devcontainer installs the [VsRocq](https://github.com/rocq-prover/vsrocq)
