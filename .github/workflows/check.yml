@@ -9,8 +9,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      # The check stage recompiles Rocq (see Dockerfile), so its layers are
+      # cached in the GitHub Actions cache; a run rebuilds only when the
+      # Dockerfile changes or the cache has been evicted.
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
       - name: Build the pinned Rocq image
-        run: docker build --platform linux/amd64 --target check -t minilang-rocq .
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          context: .
+          target: check
+          platforms: linux/amd64
+          tags: minilang-rocq
+          load: true
+          cache-from: type=gha,scope=check
+          cache-to: type=gha,scope=check,mode=max
       # The image runs as user rocq (uid 1000), which must be able to write
       # build outputs into the checkout.
       - name: Let the container user write to the checkout
