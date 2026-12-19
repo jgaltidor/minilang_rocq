@@ -17,9 +17,12 @@
     "CLAUDE_CONFIG_DIR": "/home/rocq/.claude"
   },
   "remoteEnv": {
-    "PATH": "${containerEnv:PATH}:/home/rocq/.local/bin"
+    "PATH": "/home/rocq/.opam/4.14.2+flambda/bin:${containerEnv:PATH}:/home/rocq/.local/bin"
   },
-  "postCreateCommand": "sudo chown rocq:rocq /home/rocq/.claude && curl -fsSL https://claude.ai/install.sh | bash",
+  "postCreateCommand": {
+    "claude": "sudo chown rocq:rocq /home/rocq/.claude && curl -fsSL https://claude.ai/install.sh | bash",
+    "compile": "make clean && make"
+  },
   "customizations": {
     "vscode": {
       "extensions": [

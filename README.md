@@ -114,6 +114,8 @@ is compiled but meant to stay `Admitted` until you solve it.
 If Rocq rejects anything, the script prints `rocq-check: FAILED` and exits
 with status 1. After editing a `.v` file, rerun just the `docker run` line.
 
+The first `docker build` takes several minutes, since it recompiles Rocq
+(see [Running Rocq](#running-rocq)); later builds reuse Docker's cache.
 The official Rocq images are `linux/amd64` only; on Apple Silicon, Docker
 Desktop runs them under emulation.
 
@@ -141,9 +143,11 @@ extension, open the folder and choose **Reopen in Container**.
 The first time, this builds the image, including the VsRocq language
 server, which takes a while (longer on Apple Silicon).
 
-1. Press <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> to run the
-   build task **Rocq: check all proofs**. It runs `check.sh`, which also
-   compiles the files that later files import; errors appear in the
+1. When the container is first created, it compiles every file (the terminal
+   shows `make` running), so you can open files once that finishes. After
+   editing a file, press <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>
+   to run the build task **Rocq: check all proofs**. It runs `check.sh`, which
+   recompiles the files that later files import; errors appear in the
    Problems tab.
 2. Open [`theories/Preservation.v`](theories/Preservation.v) and put the
    cursor inside a proof. Run **Rocq: Interpret to Point**, **Rocq: Step
@@ -153,7 +157,9 @@ server, which takes a while (longer on Apple Silicon).
 
 VsRocq reads `_CoqProject` to find the logical names (`MiniLang`, …), and
 loads the compiled `.vo` files of the files a file imports. If it reports that
-it can't find a library, run the build task first.
+it can't find a library, run the build task. If it reports that a compiled
+library "makes inconsistent assumptions", the `.vo` files were built by a
+different Rocq build: run `make clean`, then the build task.
 
 **Next steps:** read the Rocq files in order alongside their Twelf
 counterparts and the [paper][paper_pdf], then try the
@@ -164,7 +170,9 @@ Running Rocq
 The pinned toolchain is in [`Dockerfile`](Dockerfile): the official
 `rocq/rocq-prover` image, pinned by digest. Its `check` stage is all you need
 to check the proofs, and its `dev` stage adds the VsRocq language server for
-the devcontainer.
+the devcontainer. The `check` stage also installs `memprof-limits`, which
+the language server needs and which makes opam recompile Rocq, so both
+stages run the same Rocq build and accept each other's compiled files.
 GitHub Actions runs `check.sh` in the `check` stage on every push and pull
 request ([`.github/workflows/check.yml`](.github/workflows/check.yml)).
 The [`.devcontainer/`](.devcontainer) folder opens the `dev` stage in VS Code
