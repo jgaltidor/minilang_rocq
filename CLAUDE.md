@@ -4,11 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Rocq encoding of *MiniLang*, a small language of numbers and strings, with machine-checked proofs of type safety (preservation and progress). It is a companion to twelf_tutorial (github.com/jgaltidor/twelf_tutorial; locally `~/Documents/mywork/repos/twelf_tutorial`), meant for learning Rocq by comparing each file with its Twelf counterpart. A sibling repo, minilang_lean (locally `~/Documents/mywork/repos/minilang_lean`), does the same in Lean 4. Keep the three encodings parallel: same rules, same proof structure, same examples, unless a difference is the point (and then a comment says so). The language is defined in the paper (github.com/jgaltidor/typetheory_paper, rules T.1–T.6 and D.1–D.8); `len` is an extra operation from the Twelf encoding.
+A Rocq encoding of *MiniLang*, a small language of numbers and strings, with machine-checked proofs of type safety (preservation and progress). It is a companion to twelf_tutorial, meant for learning Rocq by comparing each file with its Twelf counterpart. The language is defined in the paper (rules T.1–T.6 and D.1–D.8); `len` is an extra operation from the Twelf encoding.
+
+## Related repositories
+
+This repo is self-contained: everything needed to build, check, and change it is here. Look at the other repos only for the purposes below, and read them from their local clones (all under `~/Documents/mywork/repos/`):
+
+- **twelf_tutorial** (github.com/jgaltidor/twelf_tutorial): the Twelf encoding this one follows. Each file's comments name its Twelf counterpart (`syntax.elf`, `preservation.elf`, ...); read it when writing or checking those comparisons.
+- **typetheory_paper** (github.com/jgaltidor/typetheory_paper): the paper that defines MiniLang. Rules T.1–T.6 are in `figures/type_rules.tex`, D.1–D.8 in `figures/eval_rules.tex`.
+- **minilang_lean** (github.com/jgaltidor/minilang_lean): the same encoding in Lean 4.
+
+The three encodings are kept parallel: same rules, same proof structure, same examples, unless a difference is the point (and then a comment says so). Work on this repo alone; if a change here alters MiniLang itself (its rules, the proof structure, the examples or the exercise), don't edit the other repos, but tell the user which of them need a matching change.
 
 ## Checking the proofs
 
-`./check.sh` compiles every file in `_CoqProject` (via `make`) and then runs `Print Assumptions` on every `Lemma`, `Theorem` and `Example` in `theories/`, `examples/` and the exercise solution, failing unless each is "Closed under the global context". The exercise starter is compiled but deliberately left `Admitted`. Rocq isn't installed on the host; use the pinned image:
+`./check.sh` compiles every file in `_CoqProject` (via `make`) and then runs `Print Assumptions` on every `Lemma`, `Theorem` and `Example` in `theories/`, `examples/` and the exercise solution, failing unless each is "Closed under the global context". The exercise starter is compiled but deliberately left `Admitted`. Rocq isn't installed on the host; there, use the pinned image (inside the devcontainer, `rocq` is on the `PATH`, so run `./check.sh` directly):
 
 ```sh
 docker build --platform linux/amd64 --target check -t minilang-rocq .
