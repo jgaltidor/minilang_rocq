@@ -124,9 +124,10 @@ error, then Rocq's error. Without `LEMMA` it covers every proof in the file.
 
    Then, at the first step, make sure they can see the state before you
    explain anything: move their cursor to just after it (section 3), ask
-   them to press → (in Continuous mode, just to look), and wait until they
-   confirm that the **Rocq Goals** tab appeared and shows the state you
-   quote. If it didn't, help them first (focus in the `.v` file, then →;
+   them to press → (in Continuous mode, just to look), quote the state they
+   should see, and end your message there: don't explain the step yet.
+   Explain it in your next reply, once they confirm that the **Rocq Goals**
+   tab appeared and shows that state. If it didn't, help them first (focus in the `.v` file, then →;
    the troubleshooting list in the guide) rather than going on.
 
 ## 3. Each step
