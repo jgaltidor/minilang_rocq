@@ -100,7 +100,12 @@ error, then Rocq's error. Without `LEMMA` it covers every proof in the file.
    * VsRocq starts in **Manual** mode: the panel changes only when they press
      a button. If they'd rather it followed the cursor (and your jumps)
      without pressing anything, they can set **Vsrocq › Proof: Mode** to
-     Continuous in Settings.
+     Continuous in Settings. Tell them that if they use Continuous mode,
+     they can say so and you'll stop asking them to press →. You can't read
+     the setting reliably (it may be in their own VS Code settings, outside
+     the container), so assume Manual until they say otherwise, or until
+     they say the goals changed without pressing anything; then switch to
+     the Continuous instructions in section 3.
    * **Clickable locations.** Run `printenv CLAUDE_CODE_ENTRYPOINT` once. If
      it prints `claude-vscode`, you run in the Claude Code panel, where only
      Markdown links are clickable: write every location as
@@ -117,6 +122,13 @@ error, then Rocq's error. Without `LEMMA` it covers every proof in the file.
    `docs/stepping-through-proofs.md` has the details and pictures; point to
    it rather than repeating it.
 
+   Then, at the first step, make sure they can see the state before you
+   explain anything: move their cursor to just after it (section 3), ask
+   them to press → (in Continuous mode, just to look), and wait until they
+   confirm that the **Rocq Goals** tab appeared and shows the state you
+   quote. If it didn't, help them first (focus in the `.v` file, then →;
+   the troubleshooting list in the guide) rather than going on.
+
 ## 3. Each step
 
 For each step, usually one tactic line (group trivial ones, such as the
@@ -129,7 +141,9 @@ For each step, usually one tactic line (group trivial ones, such as the
   `code -g FILE:LINE:COLUMN`, where COLUMN is the line's length plus one, so
   **Interpret to point** checks exactly through this step (it checks up to
   the last command before the cursor). Then say what to press: "press → at
-  the top right (or Alt+→)". If they're following
+  the top right (or Alt+→)". In Continuous mode, skip this: the panel
+  follows the cursor, so the jump alone shows the state (if they moved the
+  cursor themselves, it shows the state there). If they're following
   along one step at a time, ↓ **Step Forward** does the same; if one line
   holds several commands (a bullet and a tactic), it takes several presses,
   so prefer → there. Without `code`, give the line number and say "click
