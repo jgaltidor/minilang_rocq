@@ -33,15 +33,27 @@ Inductive clen : list char -> nat -> Prop :=
 #[global] Hint Constructors cadd ccat clen : core.
 
 (** Compare with [cadd-total] in [evaluation.elf]: the Twelf lemma is a
-    relation whose clauses are the two cases of this induction. *)
+    relation whose clauses are the two cases of this induction.
+
+    This is the first tactic proof in these files. Like every proof here, it
+    works backward from the goal; if tactic proofs are new to you, read [D2]
+    in [examples/TestTyping.v] first. The comments give the goal at each
+    point. *)
 Lemma cadd_total : forall n1 n2, exists n3, cadd n1 n2 n3.
 Proof.
+  (* Goal: forall n1 n2, exists n3, cadd n1 n2 n3 *)
   intros n1 n2.
+  (* Goal: exists n3, cadd n1 n2 n3, for arbitrary n1 and n2 *)
   induction n1 as [| n1 IH].
-  - (* n1 = 0 *)
+  - (* n1 = 0. Goal: exists n3, cadd 0 n2 n3.
+       Pick n3 = n2: rule cadd_z proves cadd 0 n2 n2. *)
     exists n2. apply cadd_z.
-  - (* n1 = S n1 *)
+  - (* n1 = S n1. Goal: exists n3, cadd (S n1) n2 n3. The induction
+       hypothesis IH : exists n3, cadd n1 n2 n3 may be assumed; destruct
+       names its witness n3 and its proof H. *)
     destruct IH as [n3 H].
+    (* Pick S n3: apply cadd_s reduces cadd (S n1) n2 (S n3) to the rule's
+       premise, cadd n1 n2 n3, which is H. *)
     exists (S n3). apply cadd_s. exact H.
 Qed.
 

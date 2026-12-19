@@ -32,15 +32,20 @@ has two parts:
 Each tactic either proves the goal outright or replaces it with goals that
 are easier to prove, and the proof is complete when no goals are left.
 `apply` shows this most clearly. Here is the proof of `D2` in
-[`examples/TestTyping.v`](../examples/TestTyping.v), with the goal before
-each tactic in a comment:
+[`examples/TestTyping.v`](../examples/TestTyping.v), whose comments give the
+goal at each point:
 
 ```
 Example D2 : has_type [] (add (enat 1) (enat 0)) num.
 Proof.
-  apply of_add.    (* has_type [] (add (enat 1) (enat 0)) num *)
-  - apply of_nat.  (* has_type [] (enat 1) num *)
-  - apply of_nat.  (* has_type [] (enat 0) num *)
+  (* Goal: has_type [] (add (enat 1) (enat 0)) num *)
+  apply of_add.
+  (* [apply of_add] matched the conclusion of rule [of_add] (T.4) against
+     the goal and left one goal per premise of the rule:
+       has_type [] (enat 1) num
+       has_type [] (enat 0) num *)
+  - apply of_nat.  (* T.1, which has no premises: this goal is done *)
+  - apply of_nat.  (* likewise; no goals are left *)
 Qed.
 ```
 
