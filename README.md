@@ -133,8 +133,9 @@ rocq-check: FAILED
 ```
 
 Unlike Twelf's coverage checker, Rocq doesn't name the missing case in the
-error. To see it, step through the proof interactively (step 3): just before
-`Qed.`, the remaining goal is `has_type [] (subst x e1 e2) T2`.
+error. To see it, step through the proof interactively (step 3, and
+[Stepping through the proofs](docs/stepping-through-proofs.md#try-it-on-a-broken-proof)):
+just before `Qed.`, the remaining goal is `has_type [] (subst x e1 e2) T2`.
 Run `git checkout theories/Preservation.v` to restore the file.
 
 **3. Use VS Code (optional).** With the
@@ -149,11 +150,15 @@ server, which takes a while (longer on Apple Silicon).
    to run the build task **Rocq: check all proofs**. It runs `check.sh`, which
    recompiles the files that later files import; errors appear in the
    Problems tab.
-2. Open [`theories/Preservation.v`](theories/Preservation.v) and put the
-   cursor inside a proof. Run **Rocq: Interpret to Point**, **Rocq: Step
-   Forward** or **Rocq: Step Backward** from the Command Palette (VsRocq also
-   binds them to keys; see its keyboard shortcuts). The goal panel shows the
-   hypotheses and the goal at each step.
+2. Open [`theories/Preservation.v`](theories/Preservation.v) and step
+   through a proof with the down-arrow (**Step Forward**), up-arrow (**Step
+   Backward**) and right-arrow (**Interpret to point**) buttons at the top
+   right of the editor, or with <kbd>Alt</kbd>+<kbd>↓</kbd>/<kbd>↑</kbd>/<kbd>→</kbd>
+   (<kbd>Ctrl</kbd>+<kbd>Option</kbd>+<kbd>↓</kbd>/<kbd>↑</kbd>/<kbd>→</kbd>
+   on macOS). The goals panel shows the hypotheses and the goal at each step.
+   [Stepping through the proofs](docs/stepping-through-proofs.md) explains
+   the buttons, keys and settings, with pictures, and how to step through the
+   proofs outside the devcontainer (VS Code, CoqIDE or Proof General).
 
 VsRocq reads `_CoqProject` to find the logical names (`MiniLang`, …), and
 loads the compiled `.vo` files of the files a file imports. If it reports that
@@ -184,7 +189,9 @@ GitHub Actions extension for editing the CI workflow.
 With Rocq installed locally (version 9.3 or later, for example with
 `opam install rocq-prover`), run `./check.sh`, or `make` to compile only.
 `make theories/Progress.vo` compiles one file and the files it depends on,
-and `make clean` removes the build outputs.
+and `make clean` removes the build outputs. To step through the proofs with a
+local Rocq, see
+[Stepping through the proofs](docs/stepping-through-proofs.md#outside-the-devcontainer).
 
 License
 -------
