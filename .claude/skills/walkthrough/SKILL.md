@@ -87,12 +87,12 @@ error, then Rocq's error. Without `LEMMA` it covers every proof in the file.
      above the line, the goal below it, the other goals listed after it, and
      messages (errors, output of `Check`) at the bottom. If it doesn't
      appear, run **Rocq: Display Proof View** from the Command Palette
-     (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>).
+     (Ctrl/Cmd+Shift+P).
    * **The buttons** at the top right of the editor, while a `.v` file is
      open: ↓ **Step Forward** (check the next command), ↑ **Step Backward**,
      → **Interpret to point** (check up to the cursor). Keys:
-     <kbd>Alt</kbd>+<kbd>↓</kbd>/<kbd>↑</kbd>/<kbd>→</kbd> on Windows and
-     Linux, <kbd>Ctrl</kbd>+<kbd>Option</kbd>+<kbd>↓</kbd>/<kbd>↑</kbd>/<kbd>→</kbd>
+     Alt+↓/↑/→ on Windows and
+     Linux, Ctrl+Option+↓/↑/→
      on a Mac (the keys follow the computer VS Code's window runs on, not the
      container; ask if you don't know which). Checked commands are
      highlighted.
@@ -104,7 +104,7 @@ error, then Rocq's error. Without `LEMMA` it covers every proof in the file.
      `FILE:LINE:COLUMN`), with FILE relative to the repository's root and
      nothing glued to it, such as `theories/Preservation.v:156`: VS Code's
      terminal turns it into a link. Tell them once that
-     <kbd>Ctrl</kbd>+click (<kbd>Cmd</kbd>+click on a Mac) opens the file
+     Ctrl+click (Cmd+click on a Mac) opens the file
      there, which is how they get back to a step, or follow along if you
      can't move their cursor. Tell them too that you'll move their cursor
      as you go, and stop if they ask.
@@ -124,11 +124,11 @@ For each step, usually one tactic line (group trivial ones, such as the
   `code -g FILE:LINE:COLUMN`, where COLUMN is the line's length plus one, so
   **Interpret to point** checks exactly through this step (it checks up to
   the last command before the cursor). Then say what to press: "press → at
-  the top right (or <kbd>Alt</kbd>+<kbd>→</kbd>)". If they're following
+  the top right (or Alt+→)". If they're following
   along one step at a time, ↓ **Step Forward** does the same; if one line
   holds several commands (a bullet and a tactic), it takes several presses,
   so prefer → there. Without `code`, give the line number and say "click
-  just after the period at the end of line N" (<kbd>Ctrl</kbd>+<kbd>G</kbd>
+  just after the period at the end of line N" (Ctrl+G
   goes to a line). Point at what to look at in the panel: the new
   hypothesis, the changed goal, the goal count. Don't move their cursor
   while they may be typing or after they've asked you not to;
@@ -151,6 +151,10 @@ the Quick start's broken-proof experiment (delete the `step_letV` case of
 `preservation`, on a copy), or an exercise from the README.
 
 ## Things to keep straight
+
+* Your replies are shown in a terminal, which renders Markdown but not HTML.
+  Write keys as plain text (Ctrl+Shift+Enter, Cmd+click), never with `<kbd>`
+  or any other HTML tag, and quote code with backticks.
 
 * `subst` isn't capture-avoiding and is only correct for closed values;
   that's why preservation needs `weakening` and `substitution` (see the
