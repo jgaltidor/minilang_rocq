@@ -11,6 +11,11 @@ There are two ways to do that:
 
 Either way, [try it on a broken proof](#try-it-on-a-broken-proof) at the end.
 
+To have Claude Code explain each step as you go, type `/walkthrough` in
+`claude` (step 4 of the [Quick start](../README.md#quick-start)).
+`tools/proof-states.sh theories/Preservation.v preservation` prints the same
+states as the goals panel, for a whole proof at once, in a terminal.
+
 ## In VS Code, in the devcontainer
 
 The devcontainer installs the [VsRocq](https://github.com/rocq-prover/vsrocq)

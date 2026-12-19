@@ -29,3 +29,10 @@ jobs:
         run: chmod -R a+w .
       - name: Check all proofs with Rocq
         run: docker run --rm --platform linux/amd64 -v "$PWD":/workdir minilang-rocq
+      # tools/proof-states.sh feeds the /walkthrough Claude Code skill; make
+      # sure it still prints a proof's states with this Rocq.
+      - name: Print the proof states of preservation
+        run: |
+          docker run --rm --platform linux/amd64 -v "$PWD":/workdir minilang-rocq \
+            tools/proof-states.sh theories/Preservation.v preservation > states.txt
+          grep -q 'has_type \[\] (subst x e1 e2) T2' states.txt
