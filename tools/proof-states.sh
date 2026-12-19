@@ -12,12 +12,14 @@
 #
 # How it works: it copies FILE to a temporary directory and, on every line
 # inside a proof (from `Proof.` up to `Qed.`, `Defined.`, `Admitted.` or
-# `Abort.`) whose text ends with a period, appends ` Redirect "<line>" Show.`
-# to the same line, so Rocq writes the state after that line to its own file
+# `Abort.`) whose text ends with a period, or with a period and then a
+# one-line comment, appends ` Redirect "<line>" Show.` to the same line, so Rocq writes the state after that line to its own file
 # and error messages keep the original line numbers. A line ending inside a
 # comment gets the command inside the comment too, where it does nothing, so
 # that line prints no state. If the proof is broken, the states up to the
-# error are printed, then Rocq's error.
+# error are printed, then Rocq's error. On a line that also ends the proof
+# (`Proof. auto. Qed.`), the command goes before `Qed.`, so it shows the
+# state before the proof is saved.
 set -euo pipefail
 
 usage() { echo "usage: tools/proof-states.sh FILE [NAME]" >&2; exit 2; }
@@ -40,11 +42,18 @@ fi
 # others compiled.
 make -s -k -C "$root" >/dev/null 2>&1 || true
 
-# The load path from _CoqProject (-Q/-R lines), with absolute directories.
+# The options from _CoqProject, as `make` passes them: the load path (-Q and
+# -R, with absolute directories) and each `-arg` option (such as warnings).
 flags=()
-while read -r opt dir lib _; do
-  case "$opt" in -Q|-R) flags+=("$opt" "$root/$dir" "$lib") ;; esac
-done < "$root/_CoqProject"
+read -r -a words <<< "$(sed 's/#.*//' "$root/_CoqProject" | tr '\n' ' ')"
+i=0
+while [ "$i" -lt "${#words[@]}" ]; do
+  case "${words[$i]}" in
+    -Q|-R) flags+=("${words[$i]}" "$root/${words[$((i+1))]}" "${words[$((i+2))]}"); i=$((i+3)) ;;
+    -arg) flags+=("${words[$((i+1))]}"); i=$((i+2)) ;;
+    *) i=$((i+1)) ;;
+  esac
+done
 
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 base="$(basename "$file")"
@@ -58,10 +67,19 @@ base="$(basename "$file")"
   /^[[:space:]]*Proof\./ { inproof = 1 }
   {
     line = $0
-    if (inproof && (want == "" || want == cur) && line ~ /\.[[:space:]]*$/) {
-      line = line " Redirect \"L" NR "\" Show."
-      print NR > "lines.txt"
+    ends = (line ~ /(Qed|Defined|Admitted|Abort)\.[[:space:]]*$/)
+    if (inproof && (want == "" || want == cur)) {
+      if (ends) {
+        # A proof on one line, such as "Proof. auto. Qed.": show the state
+        # before its last command.
+        sub(/(Qed|Defined|Admitted|Abort)\.[[:space:]]*$/, "Redirect \"L" NR "\" Show. &", line)
+        print NR > "lines.txt"
+      } else if (line ~ /\.[[:space:]]*(\(\*([^*]|\*[^)])*\*\))?[[:space:]]*$/) {
+        line = line " Redirect \"L" NR "\" Show."
+        print NR > "lines.txt"
+      }
     }
+    if (ends) inproof = 0
     print line > "'"$base"'"
   }
 ' "$file")
