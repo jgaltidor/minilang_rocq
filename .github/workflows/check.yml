@@ -1,0 +1,19 @@
+name: Check proofs
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Build the pinned Rocq image
+        run: docker build --platform linux/amd64 --target check -t minilang-rocq .
+      # The image runs as user rocq (uid 1000), which must be able to write
+      # build outputs into the checkout.
+      - name: Let the container user write to the checkout
+        run: chmod -R a+w .
+      - name: Check all proofs with Rocq
+        run: docker run --rm --platform linux/amd64 -v "$PWD":/workdir minilang-rocq

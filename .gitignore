@@ -1,0 +1,12 @@
+*.vo
+*.vos
+*.vok
+*.glob
+*.aux
+.*.aux
+*.v.d
+Makefile.conf
+.DS_Store
+Makefile.rocq
+Makefile.rocq.conf
+.Makefile.rocq.d

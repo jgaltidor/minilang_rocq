@@ -1,0 +1,32 @@
+{
+  "name": "MiniLang in Rocq (Rocq 9.3)",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "target": "dev",
+    "options": ["--platform=linux/amd64"]
+  },
+  "runArgs": ["--platform=linux/amd64"],
+  "remoteUser": "rocq",
+  "workspaceFolder": "/workdir",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workdir,type=bind",
+  "mounts": [
+    "source=claude-code-config-${devcontainerId},target=/home/rocq/.claude,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/rocq/.claude"
+  },
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/rocq/.local/bin"
+  },
+  "postCreateCommand": "sudo chown rocq:rocq /home/rocq/.claude && curl -fsSL https://claude.ai/install.sh | bash",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rocq-prover.vsrocq",
+        "github.vscode-github-actions",
+        "anthropic.claude-code"
+      ]
+    }
+  }
+}

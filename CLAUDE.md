@@ -1,0 +1,30 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+A Rocq encoding of *MiniLang*, a small language of numbers and strings, with machine-checked proofs of type safety (preservation and progress). It is a companion to twelf_tutorial (github.com/jgaltidor/twelf_tutorial; locally `~/Documents/mywork/repos/twelf_tutorial`), meant for learning Rocq by comparing each file with its Twelf counterpart. A sibling repo, minilang_lean (locally `~/Documents/mywork/repos/minilang_lean`), does the same in Lean 4. Keep the three encodings parallel: same rules, same proof structure, same examples, unless a difference is the point (and then a comment says so). The language is defined in the paper (github.com/jgaltidor/typetheory_paper, rules T.1–T.6 and D.1–D.8); `len` is an extra operation from the Twelf encoding.
+
+## Checking the proofs
+
+`./check.sh` compiles every file in `_CoqProject` (via `make`) and then runs `Print Assumptions` on every `Lemma`, `Theorem` and `Example` in `theories/`, `examples/` and the exercise solution, failing unless each is "Closed under the global context". The exercise starter is compiled but deliberately left `Admitted`. Rocq isn't installed on the host; use the pinned image:
+
+```sh
+docker build --platform linux/amd64 --target check -t minilang-rocq .
+docker run --rm --platform linux/amd64 -v "$PWD":/workdir minilang-rocq   # runs ./check.sh
+```
+
+`Dockerfile` has two stages: `check` (the official `rocq/rocq-prover:9.3.1` image, digest-pinned; used by CI and the README) and `dev` (adds `vsrocq-language-server` via opam; used by the devcontainer, slow to build under emulation). The image is `linux/amd64` only and runs as user `rocq` (uid 1000), so CI does `chmod -R a+w .` before mounting the checkout. `Makefile` wraps `rocq makefile`. The build should produce no warnings.
+
+The README's Quick start quotes `check.sh`'s success line ("24 results checked") and the error from deleting the `step_letV` case of `preservation` (at `theories/Preservation.v` line 183 in the edited file). If a change alters them, regenerate them with the image (on a scratch copy for the broken proof) rather than editing by hand.
+
+## Layout and conventions
+
+- `_CoqProject` maps `theories/` to `MiniLang`, `examples/` to `MiniLang.Examples`, and `exercises/numsubtype/` to `NumSubtype`, and lists files in dependency order: `Syntax` → `Typing` → `Evaluation` → `Preservation` → `Progress`. The exercise is self-contained (it declares its own `typ`, `has_type`), like the Twelf one.
+- Variables are names (`string`), not HOAS: Rocq rejects `exp -> exp` arguments. `subst` is not capture-avoiding and is only correct for closed `v`; that's enough because `step_letV` substitutes only values. Preservation therefore needs `weakening` (via `includedin`) and `substitution`; progress needs canonical forms. Comments in each file explain what Twelf does instead; keep those comparisons accurate when editing.
+- `of` is a Rocq keyword, hence `has_type`. MiniLang's types are `num`/`str` (the paper's names; `string` would clash with Rocq's). Numbers are `nat`, strings `list char` with constructors `a`, `b`, `c`.
+- Rule names mirror Twelf (`of/add` → `of_add`, `step/letV` → `step_letV`); each rule has a comment with its paper label. Proofs mirror the Twelf case structure, with a comment per case naming the Twelf clause or factoring lemma it corresponds to. Prefer explicit, readable tactic scripts over heavy automation: this is teaching material.
+- The primitive operations stay relations (`cadd`, `ccat`, `clen`) with `*_total` lemmas, to match Twelf, even though Rocq functions would be simpler; a comment says so.
+- `.vscode/tasks.json` defines the default build task "Rocq: check all proofs" with a problem matcher for Rocq's `File "...", line N, characters A-B:` / `Error: ...` lines.
+- CI (`.github/workflows/check.yml`) runs `check.sh` in the `check` stage on every push and pull request; Dependabot bumps the SHA-pinned actions monthly.

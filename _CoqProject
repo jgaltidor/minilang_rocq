@@ -1,0 +1,17 @@
+-Q theories MiniLang
+-docroot MiniLang
+-Q examples MiniLang.Examples
+-Q exercises/numsubtype NumSubtype
+
+theories/Syntax.v
+theories/Typing.v
+theories/Evaluation.v
+theories/Preservation.v
+theories/Progress.v
+
+examples/TestTyping.v
+examples/ProgressTesting.v
+examples/LetTesting.v
+
+exercises/numsubtype/NumSubtypeStarter.v
+exercises/numsubtype/NumSubtypeSolution.v
